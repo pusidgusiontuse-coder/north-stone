@@ -154,8 +154,25 @@ img { display: block; max-width: 100%; }
 }
 .cover img { transition: scale .62s cubic-bezier(.2,.8,.2,1); }
 @media (hover: hover) { .cover:hover img { scale: 1.045; } }
-.cover-design { aspect-ratio: auto; }
-.cover-design img { width: 100%; height: auto; }
+.cover-design { background: var(--photo-background); }
+.cover-design img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: var(--photo-height);
+  max-width: none;
+  translate: var(--photo-offset, -50%) -50%;
+  transform-origin: var(--photo-center, 50%) 50%;
+}
+.cover-design-sakura { --photo-background: #c9c7c5; --photo-height: 76%; }
+.cover-design-chains { --photo-background: #cbcbc9; --photo-height: 90%; }
+.cover-design-ramen { --photo-background: #ebe8e3; --photo-height: 70%; }
+.cover-design-mile, .cover-design-alpine { --photo-background: #d7d2ce; --photo-height: 100%; }
+.cover-design-mile { --photo-offset: -25%; --photo-center: 25%; }
+.cover-design-alpine { --photo-offset: -75%; --photo-center: 75%; }
+.cover-design-mile img { clip-path: inset(0 50% 0 0); }
+.cover-design-alpine img { clip-path: inset(0 0 0 50%); }
 .project-info { min-width: 0; }
 .project-kind, .eyebrow {
   font: 700 .76rem/1.35 Arial, sans-serif;
