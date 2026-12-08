@@ -154,6 +154,8 @@ img { display: block; max-width: 100%; }
 }
 .cover img { transition: scale .62s cubic-bezier(.2,.8,.2,1); }
 @media (hover: hover) { .cover:hover img { scale: 1.045; } }
+.cover-design { aspect-ratio: auto; }
+.cover-design img { width: 100%; height: auto; }
 .project-info { min-width: 0; }
 .project-kind, .eyebrow {
   font: 700 .76rem/1.35 Arial, sans-serif;
