@@ -6,6 +6,19 @@
   <meta name="theme-color" content="#171918">
   <meta name="description" content="Портфолио студии NORTH STONE. Сайты и веб-приложения: Passport and Plate, Remove, Test 1, PetCare и Alma SPb.">
   <title>NORTH STONE — студия дизайна и разработки</title>
+  <link rel="alternate" hreflang="ru" href="./?lang=ru">
+  <link rel="alternate" hreflang="en" href="en/">
+  <script>
+    const currentPage = new URL(window.location.href);
+    const browserLanguage = navigator.language.toLowerCase().split('-')[0];
+
+    if (currentPage.searchParams.get('lang') !== 'ru' && browserLanguage !== 'ru') {
+      const englishPage = new URL('en/', currentPage);
+      englishPage.search = currentPage.search;
+      englishPage.hash = currentPage.hash;
+      window.location.replace(englishPage);
+    }
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23262925'/%3E%3Cpath d='M5 45 21 35 27 36 39 19 46 34 50 31 59 45 50 37 45 40 39 27 34 39 28 41 22 39Z' fill='%23ece6d8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script src="main.js" defer></script>
@@ -19,7 +32,10 @@
       <a href="#works">Работы</a>
       <a href="#contact">Контакты</a>
     </nav>
-    <a class="button button-outline header-cta" href="https://t.me/progectsone" target="_blank" rel="noopener noreferrer">Написать</a>
+    <div class="header-actions">
+      <a class="language-link" href="en/" hreflang="en" lang="en" aria-label="English">EN</a>
+      <a class="button button-outline header-cta" href="https://t.me/progectsone" target="_blank" rel="noopener noreferrer">Написать</a>
+    </div>
   </header>
 
   <main>

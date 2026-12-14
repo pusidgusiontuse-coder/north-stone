@@ -54,8 +54,9 @@ img { display: block; max-width: 100%; }
   clip-path: polygon(0 100%, 28% 62%, 38% 66%, 46% 52%, 53% 54%, 64% 0, 71% 28%, 77% 65%, 83% 56%, 100% 100%, 83% 72%, 77% 81%, 68% 43%, 64% 16%, 57% 65%, 52% 72%, 46% 65%, 38% 78%, 28% 72%);
 }
 .header nav { display: flex; gap: clamp(20px, 4vw, 58px); font-size: .91rem; }
-.header nav a:hover, .up-link:hover { text-decoration: underline; text-underline-offset: .35em; }
-.header-cta { justify-self: end; }
+.header nav a:hover, .language-link:hover, .up-link:hover { text-decoration: underline; text-underline-offset: .35em; }
+.header-actions { display: flex; align-items: center; justify-self: end; gap: clamp(8px, 2vw, 24px); }
+.language-link { display: grid; min-width: 32px; min-height: 44px; place-items: center; font-size: .79rem; }
 .button {
   display: inline-flex;
   align-items: center;
