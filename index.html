@@ -13,7 +13,8 @@
     const browserLanguage = navigator.language.toLowerCase().split('-')[0];
 
     if (currentPage.searchParams.get('lang') !== 'ru' && browserLanguage !== 'ru') {
-      const englishPage = new URL('en/', currentPage);
+      const englishPath = currentPage.protocol === 'file:' ? 'en/index.html' : 'en/';
+      const englishPage = new URL(englishPath, currentPage);
       englishPage.search = currentPage.search;
       englishPage.hash = currentPage.hash;
       window.location.replace(englishPage);
@@ -33,7 +34,7 @@
       <a href="#contact">Контакты</a>
     </nav>
     <div class="header-actions">
-      <a class="language-link" href="en/" hreflang="en" lang="en" aria-label="English">EN</a>
+      <a class="language-link" href="en/index.html" hreflang="en" lang="en" aria-label="English">EN</a>
       <a class="button button-outline header-cta" href="https://t.me/progectsone" target="_blank" rel="noopener noreferrer">Написать</a>
     </div>
   </header>
