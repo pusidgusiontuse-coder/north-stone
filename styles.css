@@ -120,8 +120,22 @@ img { display: block; max-width: 100%; }
 }
 .hero-bottom p { font-size: clamp(.92rem, 1.65vw, 1.25rem); color: #ece7da; }
 
-.works { width: 100%; max-width: none; background: var(--paper); padding-block: clamp(48px, 8vw, 113px); }
-.section-title, .project-grid { max-width: 1334px; margin-inline: auto; }
+.works, .capabilities { padding-block: clamp(48px, 8vw, 113px); }
+.works { width: 100%; max-width: none; background: var(--paper); }
+.section-title, .project-grid, .capability-list { max-width: 1334px; margin-inline: auto; }
+.capabilities { color: var(--paper); }
+.capability-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: clamp(24px, 3.5vw, 52px) clamp(28px, 4vw, 64px);
+}
+.capability-list > div { border-top: 1px solid #dbd3bc55; padding-top: 20px; }
+.capability-list dt {
+  color: var(--accent);
+  font: 400 clamp(27px, 2.45vw, 37px)/1.08 var(--serif);
+  letter-spacing: -.04em;
+}
+.capability-list dd { margin-top: 12px; line-height: 1.52; color: #d3d1c9; }
 .section-title {
   display: flex;
   justify-content: space-between;
