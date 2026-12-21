@@ -129,13 +129,12 @@ img { display: block; max-width: 100%; }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
   gap: clamp(24px, 3.5vw, 52px) clamp(28px, 4vw, 64px);
 }
-.capability-list > div { border-top: 1px solid #dbd3bc55; padding-top: 20px; }
+.capability-list > div { border-top: 1px solid #ffffff2e; padding-top: 20px; }
 .capability-list dt {
-  color: var(--accent);
   font: 400 clamp(27px, 2.45vw, 37px)/1.08 var(--serif);
   letter-spacing: -.04em;
 }
-.capability-list dd { margin-top: 12px; line-height: 1.52; color: #d3d1c9; }
+.capability-list dd { margin-top: 12px; line-height: 1.52; color: #b9b9b5; }
 .section-title {
   display: flex;
   justify-content: space-between;
@@ -324,6 +323,21 @@ img { display: block; max-width: 100%; }
   line-height: .9;
 }
 .pet-lettering span { display: block; font-size: .29em; font-weight: 700; line-height: 1.1; letter-spacing: -.03em; margin: .46em 0; }
+.cover-sever { container-type: inline-size; background: #192520; }
+.cover-sever img { width: 100%; height: 100%; object-fit: cover; }
+.sever-lettering {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: .22em;
+  padding: 6%;
+  background: linear-gradient(15deg, #0b1514dc, transparent 53%);
+  color: white;
+  font: 700 9cqw/1 Arial, sans-serif;
+  letter-spacing: -.05em;
+}
+.sever-lettering svg { width: 1.1em; }
 .cover-alma {
   display: grid;
   grid-template-columns: 39% 61%;
