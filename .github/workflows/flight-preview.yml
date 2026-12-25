@@ -1,0 +1,25 @@
+name: Check flight in desktop and mobile Chrome
+on:
+  push:
+    branches: [qa/flight-viewports]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.53.2
+          mkdir -p render
+          python3 -m http.server 8431 --bind 127.0.0.1 &
+          node tests/flight.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: viewport-previews
+          path: render
+          retention-days: 2
