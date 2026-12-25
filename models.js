@@ -640,13 +640,14 @@ function makeFlight(world,book,phone,lid,read,capture){
   const pitch=sx*.075;
   // A rear view of the studio emblem opens into the working laptop.
   let macX=-ratio*7.9*drop*(1-rise)-.81*cardFit*rise;
-  let macY=center+.22+.10*sway+.48*drop*(1-rise);
-  let macZ=-10*(1-a)+1.81*Math.sin(Math.PI*lift)-4*drop*(1-rise);
-  let macS=laptopSize*(.33+.67*a)*(1-.18*rise);
+  const swing=Math.sin(Math.PI*lift);
+  let macY=center+.20+.074*sway-.31*swing-.19*drop*(1-rise);
+  let macZ=-10*(1-a)+1.81*swing-4*drop*(1-rise);
+  let macS=laptopSize*(.33+.67*a)*(1-.18*rise)*(1-.18*swing);
   let rx=.66-.423*lift+.23*drop*(1-rise),ry=-4.85+1.54*a+3.01*lift-1.42*drop*(1-rise),rz=-.56+.31*a+.20*lift-.32*drop*(1-rise);
   let phoneX=ratio*6.3*(1-forward)+gap*rise*cardFit;
   let phoneY=center+.038*sway-.32*rise;
-  let phoneZ=-2.8+2.8*forward+3.55*Math.sin(Math.PI*forward)+1.32*rise;
+  let phoneZ=-2.8+2.8*forward+2.73*Math.sin(Math.PI*forward)+1.32*rise;
   let phoneS=phoneSize*(.84+.16*forward)*lerp(1,shrink,rise);
   let px=.215*(1-forward),py=4.94-5.15*forward+.37*rise,pz=-.36*(1-forward)-.085+.15*rise;
   const both=lerp(rise,pair?1:0,solo);

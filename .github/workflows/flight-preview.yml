@@ -1,25 +1,19 @@
-name: Check flight in desktop and mobile Chrome
+name: Check deployed North Stone
 on:
   push:
     branches: [qa/flight-viewports]
 permissions:
   contents: read
 jobs:
-  preview:
+  public:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - run: |
           npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.53.2
-          mkdir -p render
-          python3 -m http.server 8431 --bind 127.0.0.1 &
-          node tests/flight.cjs
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: viewport-previews
-          path: render
-          retention-days: 2
+          node tests/live.cjs
+          npm run build
+          node --check models.js
