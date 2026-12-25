@@ -5,7 +5,7 @@ async function test(){
  const chrome=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
  try{
   const errors=[]
-  for(const [width,height,locale] of [[1440,900,'ru-RU'],[390,844,'en-US']]){
+  for(const [width,height,locale] of [[1280,720,'en-US'],[375,812,'ru-RU']]){
    const page=await chrome.newPage({viewport:{width,height},locale})
    page.on('pageerror',e=>{errors.push(e.message);console.log(String(e))})
    page.on('console',m=>{if(['error','warning'].includes(m.type()))console.log(m.text().slice(0,2000))})
@@ -16,7 +16,7 @@ async function test(){
    console.log(width,await page.evaluate(()=>[document.documentElement.lang,document.documentElement.className, document.body.scrollWidth]))
    assert.equal(await page.locator('html').getAttribute('lang'),locale.slice(0,2))
    await page.waitForTimeout(1400)
-   for(const p of [0,.318,.538,.75,1]){
+   for(const p of (width>500?[0,.135,.258,.376,.435,.538,.644,.75,1]:[0,.318,.54,.75,1])){
     await page.evaluate(x=>window.scrollTo({top:x*(document.querySelector('.hero').offsetHeight-document.querySelector('.flight-window').offsetHeight),behavior:'instant'}),p)
     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r)))))
     const blob=await page.screenshot({path:'render/'+width+'-'+p+'.jpg',type:'jpeg',quality:76})
@@ -30,6 +30,7 @@ async function test(){
     console.log('PREVIEW_'+width+'_'+p+'='+preview)
    }
    assert.equal(await page.locator('.cinema').count(),1)
+   await page.click('.hero [data-device="laptop"]')
    await page.click('.hero [data-site="3"]')
    await page.click('.hero [data-device="phone"]')
    await page.click('.hero [data-flip]')
@@ -39,10 +40,41 @@ async function test(){
    await page.click('.dismiss')
    assert.equal(await page.locator('#works .exhibit').count(),5)
    assert.equal(await page.locator('[data-print]').count(),5)
+   await page.click('[data-act="buy"]')
+   assert.equal(await page.textContent('#total'),'1')
+   for(let j=0;j<3;j++)await page.click('#orders [data-advance]')
+   await page.click('[data-act="stats"]')
+   assert.ok(await page.isEnabled('[data-act="download"]'))
+   await page.click('[data-act="reset"]')
+   await page.click('[data-print="2"]')
+   await page.click('[data-side="front"]')
+   await page.click('[data-side="back"]')
+   assert.equal(await page.getAttribute('[data-side="back"]','aria-pressed'),'true')
+   console.log('Demo and designs passed '+width)
+   if(width===375){
+    await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))
+    await page.click('.hero .launch')
+    await page.waitForFunction(()=>window.scrollY>100)
+    await page.click('.reel')
+    assert.equal(await page.locator('.playing').count(),0)
+    await page.click('.reel')
+    await page.waitForFunction(()=>document.querySelector('.clock').textContent==='00:12',null,{timeout:28000})
+    assert.equal(await page.getAttribute('[data-device="both"]','aria-pressed'),'true')
+    console.log('Autoplay, pause, resume and finish passed')
+   }
    await page.emulateMedia({reducedMotion:'reduce'})
    await page.waitForFunction(()=>!document.documentElement.classList.contains('cinema'))
    await page.close()
   }
+  const flat=await chrome.newPage({locale:'fr'})
+  await flat.addInitScript(()=>{const source=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...args){return t==='webgl2'?null:source.call(this,t,...args)}})
+  await flat.goto(base)
+  await flat.waitForSelector('.no3d .substitute')
+  await flat.click('.hero [data-device="phone"]')
+  await flat.click('.hero [data-zoom]')
+  assert.match(await flat.locator('.realShot img').getAttribute('src'),/en-m0\.jpg/)
+  console.log('WebGL fallback gallery passed')
+  await flat.close()
   assert.deepEqual(errors,[])
  }finally{await chrome.close()}
 }

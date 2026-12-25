@@ -281,7 +281,7 @@ function horizon(scene,img){
    return col;
   }
   vec3 shot(vec2 q,float ratio,float small,float dive){
-   vec2 base=mix(vec2(.727*ratio,.410),vec2(.587*ratio,.303),small);
+   vec2 base=mix(vec2(.735*ratio,.411),vec2(.575*ratio,.303),small);
    float radius=mix(min(.273,.216*ratio),min(.187,.399*ratio),small);
    float dist=1.+.26*dive+5.9*pow(dive,3.);
    vec2 center=mix(base,vec2(ratio*.5,.477),smoothstep(.008,.225,drive));
@@ -338,17 +338,35 @@ function horizon(scene,img){
    col+=vec3(.61,.76,1.)*(skyDots(v+1.,53.)*.74+skyDots(v,110.)*.40);
    col+=orange*(marks*.8+edge*.85+light*.23)*draw;
    float up=smoothstep(.38,.487,p);
-   vec3 disc=mix(vec3(.38,.066,.013),vec3(1.,.338,.093),clamp(.65-v.y+v.x*.43,0.,1.));
+   vec3 disc=vec3(.02,.025,.04);
+   if(planet>0. && up>0.){
+    vec2 sphere=v/(ring*scale);
+    float z=sqrt(max(0.,1.-dot(sphere,sphere)));
+    vec3 surface=vec3(sphere,z);
+    float day=dot(surface,normalize(vec3(.5,-.83,.24)));
+    vec2 tile=vec2(atan(surface.x,max(.0001,z)),asin(clamp(surface.y,-1.,1.)));
+    tile.x+=.025*clockTime+.84*drive;
+    tile.y+=.21*sphere.x;
+    float storm=clouds(tile*vec2(3.2,6.)+vec2(.02*clockTime,0.));
+    float wind=clouds(tile*vec2(7.,30.)+vec2(storm*3.,storm*4.));
+    float shadow=smoothstep(-.47,.52,day+wind*.135);
+    float textureMix=(storm*.27+wind*.22-.24);
+    vec3 dark=vec3(.032,.038,.06)+vec3(.108,.029,.028)*(1.-z);
+    vec3 rust=mix(vec3(.52,.095,.041),vec3(1.,.358,.106),clamp(.3+day*.8+textureMix,0.,1.));
+    disc=mix(dark,rust,shadow);
+    disc+=sun*max(0.,shadow)*textureMix;
+    disc+=sun*(.12+shadow*.83)*pow(1.-z,3.8);
+   }
    float R=mix(.0,.91,smoothstep(.55,.675,p))*(1.-smoothstep(.72,.93,p));
-   col+=vec3(.94,.25,.09)*light*.14*up;
+   col+=vec3(.94,.25,.09)*light*.26*up;
    col=mix(col,disc,planet*up*(.96-R));
-   col+=sun*up*(.2+.65*R)*edge;
+   col+=sun*up*(.56+.37*R)*edge;
    col+=vec3(.2,.33,.46)*(.48+.48*R)*exp(-length(v+vec2(.22,-.1))*2.7);
    return col;
   }
   void main(){
    float ratio=resolution.x/resolution.y;
-   float small=1.-smoothstep(.96,1.12,ratio);
+   float small=1.-smoothstep(1.,1.1,ratio);
    vec2 xy=coord*vec2(ratio,1.);
    float dive=smoothstep(.0,.235,drive);
    vec3 col=vec3(0.);
@@ -463,7 +481,7 @@ function blueprint(book,lid){
   }
  }
  return (p,w,h)=>{
-  scan.value=lerp(-.18,1.35,smooth(.333,.482,p));
+  scan.value=lerp(-.18,1.35,smooth(.318,.436,p));
   viewport.value.set(w,h);for(const s of sheets)s.visible=p<.49
  }
 }
@@ -526,6 +544,7 @@ function titlePlane(world,word){
 // Actual desktop and mobile captures follow two staggered paths past the camera.
 function filmstrip(world,read,capture){
  const slides=[];
+ const frame={value:new T.Vector2(1,1)};
  let started=false;
  function setup(){
   started=true;
@@ -533,6 +552,17 @@ function filmstrip(world,read,capture){
    const phone=i%2===1;
    const group=new T.Group();
    const finish=new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});
+   finish.onBeforeCompile=shader=>{
+    shader.uniforms.nsFrame=frame;
+    shader.fragmentShader='uniform vec2 nsFrame;\n'+shader.fragmentShader.replace(
+     '#include <dithering_fragment>',
+     `#include <dithering_fragment>
+      vec2 nsPosition=gl_FragCoord.xy/nsFrame;
+      gl_FragColor.a*=smoothstep(.235,.396,nsPosition.y)*(1.-smoothstep(.73,.904,nsPosition.y));
+      gl_FragColor.a*=smoothstep(.0,.13,min(nsPosition.x,1.-nsPosition.x))*.67+.33;
+     `
+    )
+   };
    const card=new T.Mesh(new T.PlaneGeometry(phone?1.84:4.96,phone?3.72:3.1),finish);
    group.add(card);group.visible=false;world.add(group);slides.push(group);
    read(capture((i*3+1)%5,phone)).then(img=>{
@@ -541,11 +571,12 @@ function filmstrip(world,read,capture){
    }).catch(()=>{group.userData.unavailable=true})
   }
  }
- return (p,ratio)=>{
+ return (p,ratio,w=1,h=1)=>{
+  frame.value.set(w,h);
   if(p>.21&&p<.94&&!started)setup();
   for(let i=0;i<slides.length;i++){
    const strip=slides[i],mat=strip.children[0].material;
-   const k=(p-.516-(i%5)*.043-(i>=5?.021:0))/.19;
+   const k=(p-.55-(i%5)*.038-(i>=5?.015:0))/.166;
    strip.visible=k>0&&k<1&&!!mat.map;
    if(!strip.visible)continue;
    const side=i<5?-1:1;
@@ -583,8 +614,8 @@ function makeFlight(world,book,phone,lid,read,capture){
   const ratio=w/h,stack=ratio<1.01,short=h<540&&ratio>1.45;
   sx=lerp(sx,mouseX,1-Math.exp(-4.6*dt));sy=lerp(sy,mouseY,1-Math.exp(-4.6*dt));
   sky.plane.visible=true;sky.draw(p,t,w,h,sx,sy);
-  scan(p,w,h);dust(p,t);gallery(p,ratio);
-  const a=smooth(.188,.312,p),lift=smooth(.29,.50,p);
+  scan(p,w,h);dust(p,t);gallery(p,ratio,w,h);
+  const a=smooth(.188,.312,p),lift=smooth(.338,.507,p);
   const drop=smooth(.555,.692,p),rise=smooth(.806,.958,p);
   const forward=smooth(.563,.727,p);
   const active=p>.45;
@@ -610,7 +641,7 @@ function makeFlight(world,book,phone,lid,read,capture){
   // A rear view of the studio emblem opens into the working laptop.
   let macX=-ratio*7.9*drop*(1-rise)-.81*cardFit*rise;
   let macY=center+.22+.10*sway+.48*drop*(1-rise);
-  let macZ=-10*(1-a)+2.4*Math.sin(Math.PI*lift)-4*drop*(1-rise);
+  let macZ=-10*(1-a)+1.81*Math.sin(Math.PI*lift)-4*drop*(1-rise);
   let macS=laptopSize*(.33+.67*a)*(1-.18*rise);
   let rx=.66-.423*lift+.23*drop*(1-rise),ry=-4.85+1.54*a+3.01*lift-1.42*drop*(1-rise),rz=-.56+.31*a+.20*lift-.32*drop*(1-rise);
   let phoneX=ratio*6.3*(1-forward)+gap*rise*cardFit;
@@ -770,7 +801,10 @@ function flightControls({root,reduced,ru,reset,setDevice,refresh}){
  };
  state.disable=()=>{unavailable=true;configure()};
  state.scroll=scroll;state.pause=pause;state.resize=configure;
- for(const cue of cues)cue.onclick=()=>seek(+cue.dataset.cue);
+ for(const cue of cues){
+  cue.style.left=Number(cue.dataset.cue)*100+'%';
+  cue.onclick=()=>seek(+cue.dataset.cue);
+ }
  next.onclick=()=>{
   const cue=cues.find(btn=>+btn.dataset.cue>state.progress+.025);
   if(cue)seek(+cue.dataset.cue);else{pause();document.getElementById('works').scrollIntoView()}

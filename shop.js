@@ -74,10 +74,42 @@ function change(i,s){
 function toast(msg){
  const t=$('#toast');clearTimeout(timeout);t.textContent=msg;t.classList.add('active');timeout=setTimeout(()=>t.classList.remove('active'),2600);
 }
+
+// A printed order follows the product from the storefront into the real demo queue.
+// Page coordinates keep the landing point locked to the row during mobile scrolling.
+function printOrder(origin){
+ if(noMotion.matches||!Element.prototype.animate)return;
+ const item=$('#orders .item');
+ if(!item)return;
+ const mobile=matchMedia('(max-width:720px),(max-aspect-ratio:4/5)').matches;
+ const ticket=document.createElement('div');
+ ticket.className='order-ticket';ticket.setAttribute('aria-hidden','true');
+ const n=String(orders.length).padStart(3,'0');
+ ticket.innerHTML='<div><b>remove.</b><small>'+L('ЗАКАЗ','ORDER')+' / '+n+'</small><strong>'+rub(actual)+'</strong><span>'+L('Клубничный шу','Strawberry choux')+' × 1</span></div><i></i>';
+ document.body.append(ticket);
+ const r=item.getBoundingClientRect();
+ const x0=origin.left+origin.width*.5,y0=origin.top+origin.height*.5;
+ const x1=r.left+r.width*.5,y1=r.top+r.height*.5;
+ const cx=clampX((x0+x1)/2),cy=(y0+y1)/2-(mobile?0:80);
+ function clampX(x){return Math.max(130,Math.min(innerWidth-130,x))}
+ const pose=(x,y,k,rz,ry)=>'translate3d('+(x+scrollX)+'px,'+(y+scrollY)+'px,0) translate(-50%,-50%) perspective(620px) rotateZ('+rz+'deg) rotateY('+ry+'deg) scale('+k+')';
+ const fly=ticket.animate([
+  {transform:pose(x0,y0,.13,4,-72),opacity:0,offset:0},
+  {transform:pose(cx,cy,1,-9,12),opacity:1,offset:.34},
+  {transform:pose(cx+8,cy-8,1.04,-4,-9),opacity:1,offset:.61},
+  {transform:pose(x1,y1,.34,4,-61),opacity:.92,offset:.9},
+  {transform:pose(x1,y1,.1,0,-80),opacity:0,offset:1}
+ ],{duration:1100,easing:'cubic-bezier(.27,.53,.52,.99)'});
+ fly.onfinish=fly.oncancel=()=>ticket.remove();
+ item.animate([{backgroundColor:'#dbdbff',transform:'translateY(-3px)'},{backgroundColor:'transparent',transform:'none'}],{delay:890,duration:620});
+}
+
 function order(){
  if(!stock.checked)return;
+ const origin=buy.getBoundingClientRect();
  orders.unshift({p:actual,s:0});listOrders();tab('orders');
  $('#orders').scrollTop=0;resetWindowPositions();
+ printOrder(origin);
  toast(L('Заказ №'+orders.length+' появился в админке','Order #'+orders.length+' is in the dashboard'));
  if(matchMedia('(max-width:720px),(max-aspect-ratio:4/5)').matches)$('#admin').scrollIntoView({block:'center',behavior:noMotion.matches?'instant':'smooth'})
 }
@@ -113,7 +145,7 @@ document.addEventListener('click',e=>{
  case 'catalog':tab('catalog');break;
  case 'buy':order();break;
  case 'expand':{const win=b.closest('.win'),was=win.classList.contains('big');resetWindowPositions();win.classList.toggle('big',!was);break}
- case 'reset':price.value=450;stock.checked=true;discount.checked=$('#hit').checked=false;orders=[];resetWindowPositions();sync();tab('catalog');listOrders();toast(L('Демо сброшено','Demo reset'));break;
+ case 'reset':all('.order-ticket').forEach(t=>t.remove());price.value=450;stock.checked=true;discount.checked=$('#hit').checked=false;orders=[];resetWindowPositions();sync();tab('catalog');listOrders();toast(L('Демо сброшено','Demo reset'));break;
  }
 });
 

@@ -116,7 +116,7 @@ export function horizon(scene,img){
    return col;
   }
   vec3 shot(vec2 q,float ratio,float small,float dive){
-   vec2 base=mix(vec2(.727*ratio,.410),vec2(.587*ratio,.303),small);
+   vec2 base=mix(vec2(.735*ratio,.411),vec2(.575*ratio,.303),small);
    float radius=mix(min(.273,.216*ratio),min(.187,.399*ratio),small);
    float dist=1.+.26*dive+5.9*pow(dive,3.);
    vec2 center=mix(base,vec2(ratio*.5,.477),smoothstep(.008,.225,drive));
@@ -173,17 +173,35 @@ export function horizon(scene,img){
    col+=vec3(.61,.76,1.)*(skyDots(v+1.,53.)*.74+skyDots(v,110.)*.40);
    col+=orange*(marks*.8+edge*.85+light*.23)*draw;
    float up=smoothstep(.38,.487,p);
-   vec3 disc=mix(vec3(.38,.066,.013),vec3(1.,.338,.093),clamp(.65-v.y+v.x*.43,0.,1.));
+   vec3 disc=vec3(.02,.025,.04);
+   if(planet>0. && up>0.){
+    vec2 sphere=v/(ring*scale);
+    float z=sqrt(max(0.,1.-dot(sphere,sphere)));
+    vec3 surface=vec3(sphere,z);
+    float day=dot(surface,normalize(vec3(.5,-.83,.24)));
+    vec2 tile=vec2(atan(surface.x,max(.0001,z)),asin(clamp(surface.y,-1.,1.)));
+    tile.x+=.025*clockTime+.84*drive;
+    tile.y+=.21*sphere.x;
+    float storm=clouds(tile*vec2(3.2,6.)+vec2(.02*clockTime,0.));
+    float wind=clouds(tile*vec2(7.,30.)+vec2(storm*3.,storm*4.));
+    float shadow=smoothstep(-.47,.52,day+wind*.135);
+    float textureMix=(storm*.27+wind*.22-.24);
+    vec3 dark=vec3(.032,.038,.06)+vec3(.108,.029,.028)*(1.-z);
+    vec3 rust=mix(vec3(.52,.095,.041),vec3(1.,.358,.106),clamp(.3+day*.8+textureMix,0.,1.));
+    disc=mix(dark,rust,shadow);
+    disc+=sun*max(0.,shadow)*textureMix;
+    disc+=sun*(.12+shadow*.83)*pow(1.-z,3.8);
+   }
    float R=mix(.0,.91,smoothstep(.55,.675,p))*(1.-smoothstep(.72,.93,p));
-   col+=vec3(.94,.25,.09)*light*.14*up;
+   col+=vec3(.94,.25,.09)*light*.26*up;
    col=mix(col,disc,planet*up*(.96-R));
-   col+=sun*up*(.2+.65*R)*edge;
+   col+=sun*up*(.56+.37*R)*edge;
    col+=vec3(.2,.33,.46)*(.48+.48*R)*exp(-length(v+vec2(.22,-.1))*2.7);
    return col;
   }
   void main(){
    float ratio=resolution.x/resolution.y;
-   float small=1.-smoothstep(.96,1.12,ratio);
+   float small=1.-smoothstep(1.,1.1,ratio);
    vec2 xy=coord*vec2(ratio,1.);
    float dive=smoothstep(.0,.235,drive);
    vec3 col=vec3(0.);

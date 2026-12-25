@@ -184,3 +184,27 @@
  .hero .hero-bottom .launch,.hero .hero-bottom .button{font-size:12px}
  .hero .hero-model .flip{padding:7px 9px}
 }
+
+.order-ticket{pointer-events:none;position:absolute;left:0;top:0;width:228px;height:110px;display:flex;z-index:18;filter:drop-shadow(3px 14px 15px #10102b52);will-change:transform,opacity;opacity:0}
+.order-ticket div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;flex:1;background:#fffaf0;color:#131229;padding:12px 12px 13px 15px;border-right:2px dashed #adaba4;border-radius:6px;mask:radial-gradient(circle at 100% 50%,transparent 6px,black 7px)}
+.order-ticket b{font:800 16px/1 Tight,Arial,sans-serif;letter-spacing:-.05em;color:#3031ee}
+.order-ticket small{font:600 10px/1.1 Menlo,monospace;text-align:right}
+.order-ticket strong{font:680 34px/1 Tight,Arial,sans-serif;letter-spacing:-.04em;grid-column:span 2}
+.order-ticket span{grid-column:span 2;font-size:12px}
+.order-ticket i{position:relative;width:42px;border-radius:5px;background:#2829f4;mask:radial-gradient(circle at 0% 50%,transparent 6px,#000 7px)}
+.order-ticket i:after{content:'';position:absolute;inset:10px 11px;background:repeating-linear-gradient(white 0 1px,transparent 1px 3px,white 3px 5px,transparent 5px 7px,white 7px 11px,transparent 11px 12px)}
+@media(prefers-reduced-motion:no-preference){
+ #works .exhibit:has(.cover.is-revealing) .duo .desktopShot{animation:case-desktop 1.24s cubic-bezier(.16,.76,.17,1) both}
+ #works .exhibit:has(.cover.is-revealing) .duo .phoneShot{animation:case-mobile 1.35s cubic-bezier(.16,.76,.17,1) both}
+ @keyframes case-desktop{from{translate:-18% 8%;rotate:y 39deg;scale:.76}to{translate:0;rotate:y 0deg;scale:1}}
+ @keyframes case-mobile{0%,20%{translate:100% 50%;rotate:24deg;scale:1.55}100%{translate:0;rotate:0deg;scale:1}}
+}
+
+.cinema .time-track button{position:absolute;width:min(42px,23%);margin:0;transform:translateX(-50%)}
+.cinema .hero-model .manip,.cinema .header .wordmark,.cinema .header nav a,.cinema .header .language-link{text-shadow:0 1px 5px #0009}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio: 7/5){
+ .hero .hero-inner h1{font-size:9.75vw}
+}
+@media(max-aspect-ratio:1/1){
+ .hero .hero-inner h1{font-size:min(16.6vw,10.8svh)}
+}

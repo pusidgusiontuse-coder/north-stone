@@ -92,7 +92,7 @@ function blueprint(book,lid){
   }
  }
  return (p,w,h)=>{
-  scan.value=lerp(-.18,1.35,smooth(.333,.482,p));
+  scan.value=lerp(-.18,1.35,smooth(.318,.436,p));
   viewport.value.set(w,h);for(const s of sheets)s.visible=p<.49
  }
 }
@@ -155,6 +155,7 @@ function titlePlane(world,word){
 // Actual desktop and mobile captures follow two staggered paths past the camera.
 function filmstrip(world,read,capture){
  const slides=[];
+ const frame={value:new T.Vector2(1,1)};
  let started=false;
  function setup(){
   started=true;
@@ -162,6 +163,17 @@ function filmstrip(world,read,capture){
    const phone=i%2===1;
    const group=new T.Group();
    const finish=new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});
+   finish.onBeforeCompile=shader=>{
+    shader.uniforms.nsFrame=frame;
+    shader.fragmentShader='uniform vec2 nsFrame;\n'+shader.fragmentShader.replace(
+     '#include <dithering_fragment>',
+     `#include <dithering_fragment>
+      vec2 nsPosition=gl_FragCoord.xy/nsFrame;
+      gl_FragColor.a*=smoothstep(.235,.396,nsPosition.y)*(1.-smoothstep(.73,.904,nsPosition.y));
+      gl_FragColor.a*=smoothstep(.0,.13,min(nsPosition.x,1.-nsPosition.x))*.67+.33;
+     `
+    )
+   };
    const card=new T.Mesh(new T.PlaneGeometry(phone?1.84:4.96,phone?3.72:3.1),finish);
    group.add(card);group.visible=false;world.add(group);slides.push(group);
    read(capture((i*3+1)%5,phone)).then(img=>{
@@ -170,11 +182,12 @@ function filmstrip(world,read,capture){
    }).catch(()=>{group.userData.unavailable=true})
   }
  }
- return (p,ratio)=>{
+ return (p,ratio,w=1,h=1)=>{
+  frame.value.set(w,h);
   if(p>.21&&p<.94&&!started)setup();
   for(let i=0;i<slides.length;i++){
    const strip=slides[i],mat=strip.children[0].material;
-   const k=(p-.516-(i%5)*.043-(i>=5?.021:0))/.19;
+   const k=(p-.55-(i%5)*.038-(i>=5?.015:0))/.166;
    strip.visible=k>0&&k<1&&!!mat.map;
    if(!strip.visible)continue;
    const side=i<5?-1:1;
@@ -212,8 +225,8 @@ export function makeFlight(world,book,phone,lid,read,capture){
   const ratio=w/h,stack=ratio<1.01,short=h<540&&ratio>1.45;
   sx=lerp(sx,mouseX,1-Math.exp(-4.6*dt));sy=lerp(sy,mouseY,1-Math.exp(-4.6*dt));
   sky.plane.visible=true;sky.draw(p,t,w,h,sx,sy);
-  scan(p,w,h);dust(p,t);gallery(p,ratio);
-  const a=smooth(.188,.312,p),lift=smooth(.29,.50,p);
+  scan(p,w,h);dust(p,t);gallery(p,ratio,w,h);
+  const a=smooth(.188,.312,p),lift=smooth(.338,.507,p);
   const drop=smooth(.555,.692,p),rise=smooth(.806,.958,p);
   const forward=smooth(.563,.727,p);
   const active=p>.45;
@@ -239,7 +252,7 @@ export function makeFlight(world,book,phone,lid,read,capture){
   // A rear view of the studio emblem opens into the working laptop.
   let macX=-ratio*7.9*drop*(1-rise)-.81*cardFit*rise;
   let macY=center+.22+.10*sway+.48*drop*(1-rise);
-  let macZ=-10*(1-a)+2.4*Math.sin(Math.PI*lift)-4*drop*(1-rise);
+  let macZ=-10*(1-a)+1.81*Math.sin(Math.PI*lift)-4*drop*(1-rise);
   let macS=laptopSize*(.33+.67*a)*(1-.18*rise);
   let rx=.66-.423*lift+.23*drop*(1-rise),ry=-4.85+1.54*a+3.01*lift-1.42*drop*(1-rise),rz=-.56+.31*a+.20*lift-.32*drop*(1-rise);
   let phoneX=ratio*6.3*(1-forward)+gap*rise*cardFit;
@@ -399,7 +412,10 @@ export function flightControls({root,reduced,ru,reset,setDevice,refresh}){
  };
  state.disable=()=>{unavailable=true;configure()};
  state.scroll=scroll;state.pause=pause;state.resize=configure;
- for(const cue of cues)cue.onclick=()=>seek(+cue.dataset.cue);
+ for(const cue of cues){
+  cue.style.left=Number(cue.dataset.cue)*100+'%';
+  cue.onclick=()=>seek(+cue.dataset.cue);
+ }
  next.onclick=()=>{
   const cue=cues.find(btn=>+btn.dataset.cue>state.progress+.025);
   if(cue)seek(+cue.dataset.cue);else{pause();document.getElementById('works').scrollIntoView()}
