@@ -1,0 +1,11 @@
+{
+  "name": "north-stone",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/atelier.js --bundle --minify --outfile=models.js --legal-comments=inline"
+  },
+  "devDependencies": {
+    "three": "0.171.0",
+    "esbuild": "0.24.2"
+  }
+}

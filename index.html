@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171918">
-  <meta name="description" content="Портфолио студии NORTH STONE. Сайты и веб-приложения: Passport and Plate, Remove, Test 1, PetCare, Alma SPb и «Север».">
+  <meta name="description" content="Портфолио студии NORTH STONE. Сайты и веб-приложения: Passport and Plate, Remove, Test 1, Alma SPb и «Север».">
   <title>NORTH STONE — студия дизайна и разработки</title>
   <link rel="alternate" hreflang="ru" href="./?lang=ru">
   <link rel="alternate" hreflang="en" href="en/">
@@ -12,7 +12,8 @@
     const currentPage = new URL(window.location.href);
     const browserLanguage = navigator.language.toLowerCase().split('-')[0];
 
-    if (currentPage.searchParams.get('lang') !== 'ru' && browserLanguage !== 'ru') {
+    const preferred = currentPage.searchParams.get('lang') || browserLanguage;
+    if (preferred !== 'ru') {
       const englishPath = currentPage.protocol === 'file:' ? 'en/index.html' : 'en/';
       const englishPage = new URL(englishPath, currentPage);
       englishPage.search = currentPage.search;
@@ -21,16 +22,23 @@
     }
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23262925'/%3E%3Cpath d='M5 45 21 35 27 36 39 19 46 34 50 31 59 45 50 37 45 40 39 27 34 39 28 41 22 39Z' fill='%23ece6d8'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=ns-4">
+  <script src="main.js?v=ns-4" defer></script>
+  <link rel="stylesheet" href="shop.css?v=ns-4">
+  <link rel="stylesheet" href="studio.css?v=ns-4">
+  <script defer src="shop.js?v=ns-4"></script>
+  <script defer src="models.js?v=ns-4"></script>
 </head>
 <body id="top">
   <div class="page-opening" aria-hidden="true"><span class="mark"></span></div>
   <a class="skip" href="#works">Перейти к работам</a>
   <header class="header wrap">
     <a class="wordmark" href="#top" aria-label="NORTH STONE, наверх"><span class="mark" aria-hidden="true"></span><span>NORTH STONE</span></a>
-    <nav aria-label="Основная навигация">
+    <button class="menuBtn" aria-controls="sections" aria-expanded="false" aria-label="Меню"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><nav id="sections" aria-label="Основная навигация">
       <a href="#works">Работы</a>
+      <a href="#demo">Демо</a>
+      <a href="#capabilities">Услуги</a>
+      <a href="#design-projects">Дизайн</a>
       <a href="#contact">Контакты</a>
     </nav>
     <div class="header-actions">
@@ -44,105 +52,152 @@
       <picture class="hero-art">
         <img src="assets/north-landscape.jpg" width="1536" height="1024" alt="" fetchpriority="high">
       </picture>
-      <div class="hero-inner wrap">
+      <div class="hero-wrap wrap"><div class="hero-inner">
         <h1 id="hero-title">NORTH<br>STONE<span>.</span></h1>
         <div class="hero-bottom">
           <p>Студия дизайна и разработки</p>
-          <a class="button button-outline" href="#works">Смотреть проекты</a>
+          <a class="button button-outline" href="#works"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Смотреть проекты</a>
         </div>
       </div>
-    </section>
+          <div class="hero-model scene">
+        <canvas class="model" data-scene="hero" role="img" aria-label="Повернуть 3D-модель перетаскиванием или клавишами влево и вправо" tabindex="0"></canvas><button data-flip aria-pressed="false" class="flip"><svg viewBox="0 0 24 24" class="icon"><path d="M5 8C1 9 1 14 5 15C9 17 20 17 22 13C23 11 22 9 19 8M9 5H15V12H9ZM9 19H15"/></svg><span>Сзади</span></button>
+        <img class="substitute" src="assets/d0.jpg" alt="">
+        <div class="manip"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 13V6a1.7 1.7 0 0 1 3.4 0v5-7a1.7 1.7 0 0 1 3.4 0v7-5a1.7 1.7 0 0 1 3.4 0v6-3a1.7 1.7 0 0 1 3.4 0v6a7 7 0 0 1-7 7h-1c-4 0-6-4-9-9q0-3 3.4 0"/></svg>Потяните, чтобы повернуть</div>
+      </div>
+      <div class="hero-tools">
+        <a class="feature" href="https://pusidgusiontuse-coder.github.io/passport-and-plate/?lang=ru" target="_blank" rel="noopener noreferrer"><span class="deviceName">MacBook Air 15″</span><strong>Passport and Plate</strong></a>
+        <div class="choices" role="group" aria-label="Проект на экране"><button data-site="0" aria-pressed="true" aria-label="Passport and Plate" title="Passport and Plate"><img width="66" height="44" src="assets/passport.jpg" alt=""></button><button data-site="1" aria-pressed="false" aria-label="Remove" title="Remove"><img width="66" height="44" src="assets/remove.jpg" alt=""></button><button data-site="2" aria-pressed="false" aria-label="Test 1" title="Test 1"><img width="66" height="44" src="assets/test-cover.webp" alt=""></button><button data-site="3" aria-pressed="false" aria-label="Alma SPb" title="Alma SPb"><img width="66" height="44" src="assets/alma.jpg" alt=""></button><button data-site="4" aria-pressed="false" aria-label="Север" title="Север"><img width="66" height="44" src="assets/sever.webp" alt=""></button></div>
+        <div class="models-ui"><div class="devices" role="group" aria-label="Устройство"><button data-device="laptop" aria-label="MacBook Air 15″" title="MacBook Air 15″" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v12H4z M2 19h20"/></svg></button><button data-device="phone" aria-label="iPhone 17" title="iPhone 17" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2V4q0-2 2-2ZM11 5h2M11 19h2"/></svg></button></div><button class="zoom" data-zoom aria-label="Увеличить макет"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
+      </div></div>
+ </section>
 
     <section class="works wrap" id="works" aria-labelledby="works-title">
       <div class="section-title">
-        <h2 id="works-title">За нас говорят проекты</h2>
+        <h2 id="works-title">За нас говорят <em>проекты</em><span>.</span></h2>
         <p>Мы проектируем и разрабатываем сайты и веб-приложения.</p>
       </div>
       <div class="project-grid">
         <article class="project">
-          <a class="cover cover-passport" href="https://pusidgusiontuse-coder.github.io/passport-and-plate/" target="_blank" rel="noopener noreferrer" aria-label="Открыть Passport and Plate">
+          <div class="exhibit" data-frame="0" data-mode="screens"><a class="cover cover-passport" href="https://pusidgusiontuse-coder.github.io/passport-and-plate/?lang=ru" target="_blank" rel="noopener noreferrer" aria-label="Открыть Passport and Plate">
             <div class="passport-lettering" aria-hidden="true">Passport<br><i>&amp;</i> Plate<span>.</span></div>
             <div class="passport-plate" aria-hidden="true"><img src="assets/passport.jpg" width="506" height="506" alt="" loading="lazy"></div>
-          </a>
+          <span class="duo" aria-hidden="true"><span class="desktopShot"><img src="assets/d0.jpg" alt="" width="1440" height="900" loading="lazy"></span><span class="phoneShot"><img src="assets/m0.jpg" alt="" width="402" height="812" loading="lazy"></span></span></a>
+            <div class="mode" role="group" aria-label="Вид проекта">
+              <button data-mode-choice="screens" aria-pressed="true">Экраны</button>
+              <button data-mode-choice="art" aria-pressed="false">Обложка</button>
+            </div></div>
           <div class="project-info">
             <p class="project-kind">Ресторан · Промосайт</p>
             <h3>Passport and Plate</h3>
             <p>Ресторан международной кухни с 3D-анимацией при прокрутке, меню по странам и демонстрационной бронью.</p>
-            <a class="project-link" href="https://pusidgusiontuse-coder.github.io/passport-and-plate/" target="_blank" rel="noopener noreferrer">Открыть сайт<span class="sr-only"> Passport and Plate</span></a>
-          </div>
+            <a class="project-link" href="https://pusidgusiontuse-coder.github.io/passport-and-plate/?lang=ru" target="_blank" rel="noopener noreferrer">Открыть сайт<span class="sr-only"> Passport and Plate</span></a>
+          <button class="see-model" data-zoom="0"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l10 5.5v10L12 23 2 17.5v-10L12 2Zm-10 5.5 10 5.3 10-5.3M12 13v10M7 5l10 5.3"/></svg>3D-макет</button></div>
         </article>
 
         <article class="project">
-          <a class="cover cover-remove" href="https://pusidgusiontuse-coder.github.io/remove/" target="_blank" rel="noopener noreferrer" aria-label="Открыть Remove">
+          <div class="exhibit" data-frame="1" data-mode="screens"><a class="cover cover-remove" href="https://pusidgusiontuse-coder.github.io/remove/" target="_blank" rel="noopener noreferrer" aria-label="Открыть Remove">
             <img src="assets/remove.jpg" width="506" height="506" alt="" loading="lazy">
             <div class="remove-lettering" aria-hidden="true">remove<span>.</span></div>
-          </a>
+          <span class="duo" aria-hidden="true"><span class="desktopShot"><img src="assets/d1.jpg" alt="" width="1440" height="900" loading="lazy"></span><span class="phoneShot"><img src="assets/m1.jpg" alt="" width="402" height="812" loading="lazy"></span></span></a>
+            <div class="mode" role="group" aria-label="Вид проекта">
+              <button data-mode-choice="screens" aria-pressed="true">Экраны</button>
+              <button data-mode-choice="art" aria-pressed="false">Обложка</button>
+            </div></div>
           <div class="project-info">
             <p class="project-kind">Кондитерская · Промосайт</p>
             <h3>Remove</h3>
             <p>Промосайт кондитерской «Пирожные с облаков» с коллекцией десертов и анимацией при прокрутке.</p>
             <a class="project-link" href="https://pusidgusiontuse-coder.github.io/remove/" target="_blank" rel="noopener noreferrer">Открыть сайт<span class="sr-only"> Remove</span></a>
-          </div>
+          <button class="see-model" data-zoom="1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l10 5.5v10L12 23 2 17.5v-10L12 2Zm-10 5.5 10 5.3 10-5.3M12 13v10M7 5l10 5.3"/></svg>3D-макет</button><a class="testdemo" href="#demo">Демо админки</a></div>
         </article>
 
         <article class="project">
-          <a class="cover cover-test" href="https://pusidgusiontuse-coder.github.io/test-1/" target="_blank" rel="noopener noreferrer" aria-label="Открыть Test 1">
+          <div class="exhibit" data-frame="2" data-mode="screens"><a class="cover cover-test" href="https://pusidgusiontuse-coder.github.io/test-1/" target="_blank" rel="noopener noreferrer" aria-label="Открыть Test 1">
             <div class="test-lettering" aria-hidden="true">Цвет,<br>который<br><i>тает.</i></div>
             <img src="assets/test-cover.webp" width="907" height="721" alt="" loading="lazy">
-          </a>
+          <span class="duo" aria-hidden="true"><span class="desktopShot"><img src="assets/d2.jpg" alt="" width="1440" height="900" loading="lazy"></span><span class="phoneShot"><img src="assets/m2.jpg" alt="" width="402" height="812" loading="lazy"></span></span></a>
+            <div class="mode" role="group" aria-label="Вид проекта">
+              <button data-mode-choice="screens" aria-pressed="true">Экраны</button>
+              <button data-mode-choice="art" aria-pressed="false">Обложка</button>
+            </div></div>
           <div class="project-info">
             <p class="project-kind">Косметика · Витрина</p>
             <h3>Test 1</h3>
             <p>Витрина тинтов для губ с интерактивными 3D-моделями, корзиной и выгрузкой списка покупок.</p>
             <a class="project-link" href="https://pusidgusiontuse-coder.github.io/test-1/" target="_blank" rel="noopener noreferrer">Открыть сайт<span class="sr-only"> Test 1</span></a>
-          </div>
+          <button class="see-model" data-zoom="2"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l10 5.5v10L12 23 2 17.5v-10L12 2Zm-10 5.5 10 5.3 10-5.3M12 13v10M7 5l10 5.3"/></svg>3D-макет</button></div>
         </article>
 
-        <article class="project">
-          <a class="cover cover-petcare" href="https://petcarehome.ru/" target="_blank" rel="noopener noreferrer" aria-label="Открыть PetCare">
-            <div class="pet-lettering" aria-hidden="true">PetCare<span>Дневник ухода<br>за питомцами</span></div>
-            <img src="assets/petcare.jpg" width="506" height="506" alt="" loading="lazy">
-          </a>
-          <div class="project-info">
-            <p class="project-kind">Уход за питомцами · Веб-приложение</p>
-            <h3>PetCare</h3>
-            <p>Дневник здоровья, питания и ухода за питомцами.</p>
-            <div class="project-actions">
-              <a class="project-link" href="https://petcarehome.ru/" target="_blank" rel="noopener noreferrer">Открыть сайт<span class="sr-only"> PetCare</span></a>
-            </div>
-          </div>
-        </article>
+
 
         <article class="project" id="alma">
-          <a class="cover cover-alma" href="https://almaspb.com/" target="_blank" rel="noopener noreferrer" aria-label="Открыть Alma SPb">
+          <div class="exhibit" data-frame="3" data-mode="screens"><a class="cover cover-alma" href="https://www.almaspb.com/?lang=ru" target="_blank" rel="noopener noreferrer" aria-label="Открыть Alma SPb">
             <div class="alma-lettering" aria-hidden="true">Альма</div>
             <img src="assets/alma.jpg" alt="Разноцветный полосатый палантин из коллекции Альмы" loading="lazy">
-          </a>
+          <span class="duo" aria-hidden="true"><span class="desktopShot"><img src="assets/d3.jpg" alt="" width="1440" height="900" loading="lazy"></span><span class="phoneShot"><img src="assets/m3.jpg" alt="" width="402" height="812" loading="lazy"></span></span></a>
+            <div class="mode" role="group" aria-label="Вид проекта">
+              <button data-mode-choice="screens" aria-pressed="true">Экраны</button>
+              <button data-mode-choice="art" aria-pressed="false">Обложка</button>
+            </div></div>
           <div class="project-info">
             <p class="project-kind">Ручное вязание · Сайт мастерской</p>
             <h3>Alma SPb</h3>
             <p>Сайт петербургской мастерской вязания «Альма» с коллекцией одежды и аксессуаров ручной работы.</p>
-            <a class="project-link" href="https://almaspb.com/" target="_blank" rel="noopener noreferrer">Открыть сайт<span class="sr-only"> Alma SPb</span></a>
-          </div>
+            <a class="project-link" href="https://www.almaspb.com/?lang=ru" target="_blank" rel="noopener noreferrer">Открыть сайт<span class="sr-only"> Alma SPb</span></a>
+          <button class="see-model" data-zoom="3"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l10 5.5v10L12 23 2 17.5v-10L12 2Zm-10 5.5 10 5.3 10-5.3M12 13v10M7 5l10 5.3"/></svg>3D-макет</button></div>
         </article>
 
         <article class="project" id="sever">
-          <a class="cover cover-sever" href="https://pusidgusiontuse-coder.github.io/sever/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт «Север»">
+          <div class="exhibit" data-frame="4" data-mode="screens"><a class="cover cover-sever" href="https://pusidgusiontuse-coder.github.io/sever/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт «Север»">
             <img src="assets/sever.webp?v=vuoksa" width="820" height="461" alt="Дом «Вуокса» с панорамными окнами в сосновом лесу" loading="lazy">
             <div class="sever-lettering" aria-hidden="true">
               <svg viewBox="0 0 41 38"><path fill="currentColor" stroke="none" d="M1 36V13L15 5v31h-5V14l-4 2.3V36zM18 36V2l14 8v26h-5V13l-4-2.3V36zM35 36V12l5 3v21z"/></svg>
               СЕВЕР
             </div>
-          </a>
+          <span class="duo" aria-hidden="true"><span class="desktopShot"><img src="assets/d4.jpg" alt="" width="1440" height="900" loading="lazy"></span><span class="phoneShot"><img src="assets/m4.jpg" alt="" width="402" height="812" loading="lazy"></span></span></a>
+            <div class="mode" role="group" aria-label="Вид проекта">
+              <button data-mode-choice="screens" aria-pressed="true">Экраны</button>
+              <button data-mode-choice="art" aria-pressed="false">Обложка</button>
+            </div></div>
           <div class="project-info">
             <p class="project-kind">Строительство · Демосайт</p>
             <h3>Север</h3>
             <p>На сайте можно выбрать дом и узнать, сколько стоит его построить. При прокрутке чертёж превращается в объёмный фасад.</p>
             <a class="project-link" href="https://pusidgusiontuse-coder.github.io/sever/" target="_blank" rel="noopener noreferrer">Открыть сайт<span class="sr-only"> Север</span></a>
-          </div>
+          <button class="see-model" data-zoom="4"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l10 5.5v10L12 23 2 17.5v-10L12 2Zm-10 5.5 10 5.3 10-5.3M12 13v10M7 5l10 5.3"/></svg>3D-макет</button></div>
         </article>
       </div>
     </section>
+
+    <section id="demo" class="wrap" aria-label="Демонстрация магазина">
+
+<div class="workshop">
+<div class="deskTop"><h2>Магазин изнутри</h2><p>Измените цену, оформите пробный заказ и проведите его до выдачи. Платить не нужно.</p><button data-act="reset" title="Восстановить демо"><i data-icon="reset"></i>Сбросить</button></div>
+<div class="windows">
+<article id="store" class="win">
+<div class="bar"><i data-icon="shop"></i>Витрина <span>remove.</span><button data-act="expand" aria-label="Развернуть или свернуть витрину"><i data-icon="expand"></i></button></div>
+<div class="shop">
+<div class="storeHead"><strong>remove.</strong><span>Кондитерская</span></div>
+<div class="cake"><div class="burst"></div><img src="assets/shu.webp" alt="Пирожное шу с клубникой"><span id="sale" hidden>−20%</span><span id="badge" hidden>Хит продаж</span></div>
+<div class="shopFoot"><div><h2>Клубничный шу</h2><p id="cost" aria-live="polite"></p></div><button data-act="buy" class="pill">Заказать</button></div>
+</div>
+</article>
+<article id="admin" class="win">
+<div class="bar"><i data-icon="sliders"></i>Админка <span>Демо</span><button data-act="expand" aria-label="Развернуть или свернуть админку"><i data-icon="expand"></i></button></div>
+<div class="control">
+<div class="tabs"><button data-act="catalog" aria-pressed="true">Товар</button><button data-act="orders" aria-pressed="false">Заказы <em id="total">0</em></button><button data-act="stats" aria-pressed="false">Сводка</button></div>
+<div id="catalog">
+<div class="product"><img src="assets/shu.webp" alt=""><div><h3>Клубничный шу</h3><span>Пирожные · 120 г</span></div></div>
+<div class="priceRow"><label for="price">Цена, ₽ </label><div class="steppers"><button data-act="less" aria-label="Снизить цену на 50 рублей">−</button><output id="cash"></output><button data-act="more" aria-label="Повысить цену на 50 рублей">+</button></div></div>
+<input id="price" type="range" min="150" max="950" step="10" value="450">
+<label>Скидка 20%<input type="checkbox" id="discount" role="switch"></label>
+<label>Значок «Хит продаж»<input type="checkbox" id="hit" role="switch"></label>
+<label>В наличии<input type="checkbox" id="stock" role="switch" checked></label>
+</div>
+<div id="orders" hidden></div>
+ <div id="stats" hidden><div class="numbers"></div><div class="chart" role="img"></div><button data-act="download" class="export">Скачать заказы в CSV</button></div></div>
+</article></div>
+</div></section>
 
     <section class="capabilities wrap" id="capabilities" aria-labelledby="capabilities-title">
       <div class="capabilities-inner">
@@ -170,10 +225,13 @@
 
     <section class="works wrap" id="design-projects" aria-labelledby="design-projects-title">
       <div class="section-title">
-        <h2 id="design-projects-title">Дизайн проекты</h2>
-        <p>Создание дизайн решений для вашего бизнеса.</p>
+        <h2 id="design-projects-title">Дизайн-проекты</h2>
+        <p>Выберите принт и поверните футболку, чтобы рассмотреть её с обеих сторон.</p>
       </div>
-      <div class="project-grid">
+      <div class="lookbook">
+      <div class="shirt-scene scene"><canvas class="model" data-scene="shirt" role="img" aria-label="Повернуть 3D-модель перетаскиванием или клавишами влево и вправо" tabindex="0"></canvas><div class="manip"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 13V6a1.7 1.7 0 0 1 3.4 0v5-7a1.7 1.7 0 0 1 3.4 0v7-5a1.7 1.7 0 0 1 3.4 0v6-3a1.7 1.7 0 0 1 3.4 0v6a7 7 0 0 1-7 7h-1c-4 0-6-4-9-9q0-3 3.4 0"/></svg>Потяните, чтобы повернуть</div></div>
+      <div class="shirt-picker"><h3>Выберите футболку</h3><div class="shirt-menu" role="group" aria-label="Выбор футболки"><button data-print="0" aria-pressed="false"><span class="swatch"><img loading="lazy" src="assets/design-dragon-sakura.jpg" alt=""></span><span class="printName">Дракон и сакура</span><i aria-hidden="true"><svg viewBox="0 0 24 24" class="icon"><path d="m5 12 4 4 10-10"/></svg></i></button><button data-print="1" aria-pressed="false"><span class="swatch"><img loading="lazy" src="assets/design-mile-27-alpine-transit.jpg" alt=""></span><span class="printName">Mile 27</span><i aria-hidden="true"><svg viewBox="0 0 24 24" class="icon"><path d="m5 12 4 4 10-10"/></svg></i></button><button data-print="2" aria-pressed="false"><span class="swatch"><img loading="lazy" src="assets/design-mile-27-alpine-transit.jpg" alt=""></span><span class="printName">Alpine Transit</span><i aria-hidden="true"><svg viewBox="0 0 24 24" class="icon"><path d="m5 12 4 4 10-10"/></svg></i></button><button data-print="3" aria-pressed="true"><span class="swatch"><img loading="lazy" src="assets/design-dragon-chains.png" alt=""></span><span class="printName">Дракон и цепи</span><i aria-hidden="true"><svg viewBox="0 0 24 24" class="icon"><path d="m5 12 4 4 10-10"/></svg></i></button><button data-print="4" aria-pressed="false"><span class="swatch"><img loading="lazy" src="assets/design-orbit-ramen.png" alt=""></span><span class="printName">Orbit Ramen</span><i aria-hidden="true"><svg viewBox="0 0 24 24" class="icon"><path d="m5 12 4 4 10-10"/></svg></i></button></div>
+      <div class="chosenPrint" aria-live="polite"></div><div class="sides"><button data-side="front" aria-pressed="false">Спереди</button><button data-side="back" aria-pressed="true">Сзади</button></div><p class="garmentNote" hidden>Лицевая сторона без принта показана условно.</p></div></div><div class="project-grid">
         <article class="project">
           <a class="cover cover-design cover-design-sakura" href="assets/design-dragon-sakura.jpg" target="_blank" rel="noopener noreferrer" aria-label="Открыть макет «Дракон и сакура»">
             <img src="assets/design-dragon-sakura.jpg" width="1752" height="897" alt="Чёрная футболка с цветком сакуры спереди и драконом на спине" loading="lazy">
@@ -250,5 +308,10 @@
     <a class="wordmark" href="#top" aria-label="NORTH STONE, наверх"><span class="mark" aria-hidden="true"></span><span>NORTH STONE</span></a>
     <a class="up-link" href="#top">Наверх</a>
   </footer>
+<dialog class="viewer" aria-label="Просмотр 3D-макета">
+ <div class="view-head"><div class="view-name"><span class="deviceName">MacBook Air 15″</span><h2>Passport and Plate</h2></div><div class="viewModes" role="group" aria-label="Режим просмотра"><button data-view="render" aria-pressed="true">3D</button><button data-view="shot" aria-pressed="false">Снимок</button></div><div class="devices" role="group" aria-label="Устройство"><button data-device="laptop" aria-label="MacBook Air 15″" title="MacBook Air 15″" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v12H4z M2 19h20"/></svg></button><button data-device="phone" aria-label="iPhone 17" title="iPhone 17" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2V4q0-2 2-2ZM11 5h2M11 19h2"/></svg></button></div><button class="dismiss" aria-label="Закрыть"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+ <div class="scene viewer-stage"><canvas class="model" data-scene="dialog" role="img" aria-label="Повернуть 3D-модель перетаскиванием или клавишами влево и вправо" tabindex="0"></canvas><button data-flip aria-pressed="false" class="flip"><svg viewBox="0 0 24 24" class="icon"><path d="M5 8C1 9 1 14 5 15C9 17 20 17 22 13C23 11 22 9 19 8M9 5H15V12H9ZM9 19H15"/></svg><span>Сзади</span></button><div class="manip"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 13V6a1.7 1.7 0 0 1 3.4 0v5-7a1.7 1.7 0 0 1 3.4 0v7-5a1.7 1.7 0 0 1 3.4 0v6-3a1.7 1.7 0 0 1 3.4 0v6a7 7 0 0 1-7 7h-1c-4 0-6-4-9-9q0-3 3.4 0"/></svg>Потяните, чтобы повернуть</div></div>
+ <div class="realShot" hidden><img alt=""></div><div class="view-foot"><div class="choices" role="group" aria-label="Проект на экране"><button data-site="0" aria-pressed="true" aria-label="Passport and Plate" title="Passport and Plate"><img width="66" height="44" src="assets/passport.jpg" alt=""></button><button data-site="1" aria-pressed="false" aria-label="Remove" title="Remove"><img width="66" height="44" src="assets/remove.jpg" alt=""></button><button data-site="2" aria-pressed="false" aria-label="Test 1" title="Test 1"><img width="66" height="44" src="assets/test-cover.webp" alt=""></button><button data-site="3" aria-pressed="false" aria-label="Alma SPb" title="Alma SPb"><img width="66" height="44" src="assets/alma.jpg" alt=""></button><button data-site="4" aria-pressed="false" aria-label="Север" title="Север"><img width="66" height="44" src="assets/sever.webp" alt=""></button></div><a class="siteLink button" target="_blank" rel="noopener noreferrer" href="https://pusidgusiontuse-coder.github.io/passport-and-plate/?lang=ru">Открыть сайт</a></div>
+</dialog><div id="toast" role="status"></div>
 </body>
 </html>

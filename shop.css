@@ -1,0 +1,52 @@
+.windows{position:relative;display:grid;grid-template-columns:1.28fr 1fr;gap:2vw;height:clamp(400px,55svh,610px)}
+.win{display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 20px 55px #00000029,0 1px 5px #00000011;color:#171923;position:relative;min-width:0}
+.win.big{position:absolute;inset:0 8%;z-index:5;animation:open .3s}
+.win.big~.win,.windows:has(.big) .win:not(.big){visibility:hidden}
+.bar,.storeHead,.shopFoot,.tabs,.product,.item,.control label{display:flex;align-items:center}
+.bar{flex:none;padding:0 18px;font-size:15px;gap:10px;height:48px;border-bottom:1px solid #1111;font-weight:600;cursor:grab;touch-action:none;user-select:none;background:#fff}
+.bar:active{cursor:grabbing}
+.bar span{font-size:13px;font-weight:500;opacity:.5}
+.bar button{margin-left:auto;width:32px;height:32px;border-radius:8px}
+.bar button:hover{background:#eee}
+.shop{position:relative;flex:1;background:linear-gradient(145deg,#fff1f4,#ffbdd9);color:#44142a;padding:clamp(20px,2.1vw,36px);display:flex;flex-direction:column;overflow:hidden}
+.storeHead,.shopFoot{justify-content:space-between;position:relative;z-index:1}
+.storeHead strong{font-size:clamp(30px,3vw,49px);letter-spacing:-.03em;line-height:1}
+.storeHead span{font-size:15px}
+.cake{position:relative;flex:1;min-height:0;display:grid;place-items:center}
+.cake img{position:absolute;height:96%;width:90%;object-fit:contain;filter:drop-shadow(0 16px 14px #68203944);animation:float 5s ease-in-out infinite;transition:opacity .25s}
+@keyframes float{0%,100%{transform:translateY(-2%) rotate(-9deg)}50%{transform:translateY(2%) rotate(-4deg)}}
+.burst{position:absolute;height:105%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#fff6 0 7deg,transparent 7deg 15deg);mask-image:radial-gradient(black 30%,transparent 70%);scale:1.7;animation:spin 80s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+#sale{position:absolute;top:10%;right:10%;background:#c31952;color:white;font-size:22px;border-radius:50%;padding:18px 10px;rotate:12deg}
+.shopFoot h2{font-size:clamp(21px,2.1vw,34px);line-height:1.05;letter-spacing:-.024em;font-weight:590}
+#cost{font-size:20px;font-weight:600;margin-top:6px}
+#cost del{opacity:.55;font-size:16px;margin-left:5px}
+.shopFoot button{color:#fff;background:#45182c}
+.shopFoot button:hover{background:#8c1842}
+.control{flex:1;min-height:0;padding:0 clamp(20px,2.1vw,36px);display:flex;flex-direction:column}
+.tabs{gap:26px;border-bottom:1px solid #e8e8ec}
+.tabs button{height:clamp(52px,7.2svh,84px);font-size:18px;color:#686972;position:relative}
+.tabs button[aria-pressed=true]{color:#2526ec}
+.tabs button[aria-pressed=true]:after{content:'';position:absolute;inset:auto 0 0;height:2px;background:currentColor}
+.tabs em{font-size:14px;font-style:normal;padding:2px 8px;border-radius:6px;background:#ededff;color:#2526ec}
+#catalog{flex:1;display:grid;grid-template-rows:1.6fr .6fr .75fr 1fr 1fr;padding:6px 0 10px}
+.product{gap:14px}
+.product h3{font-size:20px;font-weight:600;letter-spacing:-.03em}
+.product span,.item span{font-size:14px;color:#73747e}
+.product img{width:clamp(55px,7svh,84px);background:#ffdbea;padding:6px;border-radius:12px}
+.control label{justify-content:space-between;font-size:17px;cursor:pointer}
+.control label:not(:first-of-type),.item{border-top:1px solid #e8e8ec}
+.control input:checked{background:#3839ef}
+#cash{font-weight:620;color:#2526ec;font-size:20px}
+#price{width:100%;cursor:ew-resize;align-self:start;margin:8px 0 0;accent-color:#3839ef}
+#orders{overflow:auto;overscroll-behavior:contain}
+#orders p{padding:24px 0;color:#565666}
+.item{gap:12px;padding:18px 0}
+.item button{background:#ededff;color:#2226ea;border-radius:25px;padding:9px 14px;margin-left:auto;font-size:14px}
+.item button:disabled{background:#edf8ec;color:#236c36;opacity:1}
+#toast{position:fixed;left:50%;z-index:40;bottom:32px;background:#15171a;color:white;padding:13px 22px;border-radius:16px;box-shadow:0 4px 34px #0002;transform:translate(-50%,8px);transition:.3s;opacity:0;pointer-events:none;text-align:center;width:max-content;max-width:92vw}
+#toast.active{transform:translate(-50%,0);opacity:1}
+input[type=checkbox]{appearance:none;display:inline-block;width:37px;height:22px;border-radius:24px;padding:3px;background:#888b;transition:.3s;cursor:pointer;margin:0}
+.trailSwitch span:before,input[type=checkbox]:before{display:block;content:'';height:16px;width:16px;border-radius:50%;background:white;transition:.3s}
+.trailSwitch[aria-pressed=true] span{background:var(--accent)}
+.trailSwitch[aria-pressed=true] span:before,input:checked:before{transform:translateX(15px)}
